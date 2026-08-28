@@ -7,9 +7,8 @@
 ## 2-Minute Start
 
 ```bash
-# 1. Grab the starter file
-curl -O https://raw.githubusercontent.com/bashonda/Advanced-Context-Infrastructure--ACI-/main/templates/level-1-single-file.md
-mv level-1-single-file.md my-context.md
+# 1. From this repository, copy the starter file
+cp templates/level-1-single-file.md my-context.md
 
 # 2. Fill in the sections (who you are, priorities, key people) — 10 minutes
 
@@ -21,15 +20,17 @@ mv level-1-single-file.md my-context.md
 
 That's the whole loop. Your AI now remembers. Everything else in this repo — the multi-file architecture, the self-correction audits, the structural tooling — is what to add **when you feel specific pain**, and each addition tells you which pain it fixes.
 
-**Works with anything that reads files:** [Goose](https://github.com/block/goose), Claude, ChatGPT, Cursor, Windsurf, any MCP-compatible tool. Switching assistants costs nothing — the memory never lived inside the assistant.
+**Works with anything that reads and writes local files:** coding agents, desktop assistants with filesystem access, AI-enabled editors, and MCP-compatible tools. Switching assistants costs nothing—the memory never lived inside the assistant.
 
 ---
 
-## Provenance (or: why a battle-tested framework has a short public history)
+## Provenance and privacy
 
-This repository is the **architecture of a private production vault**, extracted under its own rule: *ship templates, not your files* ([`guides/fork-and-onboard.md`](guides/fork-and-onboard.md)). The structure, rituals, doctrine, and tooling are intact; the content — people, priorities, decisions — is zeroed. That's why it arrives as clean versioned releases rather than a long public commit graph: the battle-testing happened in the private vault this was distilled from, and its measurements are reported in this README rather than implied by commit count.
+This repository ships **generic architecture, templates, and synthetic examples—not a production vault**. Personal content, private implementation details, source identifiers, credentials, and raw records do not belong in a release. Copy the structure into a local workspace, keep canon local, and add only context you are authorized to maintain.
 
-**Two homes, one truth:** the canonical repository is [`bashonda/Advanced-Context-Infrastructure--ACI-`](https://github.com/bashonda/Advanced-Context-Infrastructure--ACI-); a maintained mirror lives at [`bashonda2/advanced-context-infrastructure`](https://github.com/bashonda2/advanced-context-infrastructure). Every release pushes to both; if they ever disagree, the canonical repository wins.
+Repository hosting is deployment-specific. This release intentionally makes no claim about an external canonical account or mirror; use the copy and release provenance approved for your environment.
+
+**This copy:** [`bashonda2/advanced-context-infrastructure`](https://github.com/bashonda2/advanced-context-infrastructure) is Aaron Blonquist's personal public repository, updated to **ACI v3.0** (2026-08-20).
 
 ---
 
@@ -52,7 +53,9 @@ The deeper issue is quality: **automatically accumulated context is unaudited co
 
 **And one deliberate contrarian stance:** every memory product optimizes token efficiency; ACI optimizes **correctness**. Verification is a first-class spend — second-pass audits on high-stakes outputs, deterministic provenance/contradiction/staleness checks, a production defect log instead of a retrieval benchmark. → [`guides/quality-ceiling.md`](guides/quality-ceiling.md)
 
-**New in v2:** the framework's organizing principle is now explicit — **know which parts of your system are deterministic and which are probabilistic, and label them.** Content is passive; rules and agents fire against it; every rule has a tier; failures get hardened down the ladder. See [The D/P Principle](#the-dp-principle-v2) below.
+**New in v3:** ACI adds an optional **Control Panel** for safe proactive collection: scheduled read-only scouts create immutable packets, a local synthesizer creates a sealed brief, and any live refresh is bounded and visibly separate. The canonical vault remains local, and no scheduled workflow writes to the vault or an external system. See [The v3 Control Panel](#the-v3-control-panel) below.
+
+The v2 organizing principle remains foundational: **know which parts of your system are deterministic and which are probabilistic, and label them.** Content is passive; rules and agents fire against it; every rule has a tier; failures get hardened down the ladder. See [The D/P Principle](#the-dp-principle-v2) below.
 
 ---
 
@@ -107,6 +110,33 @@ The **DP tier is where most of your rules live and most of your failures happen*
 
 ---
 
+## The v3 Control Panel
+
+The **ACI Control Panel** is an optional orchestration layer above a working local vault. It closes the gap between manual session startup and proactive, scheduled preparation without turning a cloud service into a second memory system.
+
+```text
+scheduled triggers → orchestrator → cloud/local agent runtime
+→ narrow read-only source skills → immutable packets
+→ local canonical-vault synthesizer → sealed brief → bounded live delta
+```
+
+The trust boundaries are the feature:
+
+- **Least privilege and source allowlists:** each scout reads one named source slice through one narrow skill.
+- **Packets, not capture exhaust:** normalized facts only—no raw transcripts, full source dumps, credentials, source identifiers, or entire-vault copies.
+- **Local canon:** cloud runtimes never receive the whole vault; synthesis happens locally against routed files.
+- **No autonomous writes:** scheduled agents cannot modify the vault or an external system. A local canonical writer acts only on a human-approved exact diff and reads the result back.
+- **Honest output health:** every packet and brief is `READY`, `DEGRADED`, or `BLOCKED`; unavailable values carry an explicit reason.
+- **Operational safety:** end-to-end idempotency, bounded transient retries, content-free observability, staged rollout, and a tested rollback path.
+- **No self-modifying governance:** an operational agent cannot modify the deterministic mechanism, tests, baseline, schema, or acceptance criteria governing its own run; changes use a separate human-approved maintenance workflow.
+- **Sealed means sealed:** optional live delta is human-initiated, allowlisted, time/call/record bounded, and cannot alter the brief or vault.
+
+Financial-health outputs always render **YTD through the prior closed month**, **prior-month close**, and **MTD or an explicit unavailable state**.
+
+Start with [`guides/control-panel.md`](guides/control-panel.md) or the plain-language [`guides/control-panel-checklist.md`](guides/control-panel-checklist.md). The Control Panel is optional; Levels 1–3 continue to work with files alone.
+
+---
+
 ## Key Concepts
 
 ### Memory Tiers
@@ -145,7 +175,7 @@ The steps of your session ritual say *what to gather*; an **output contract** sa
 
 ### Multi-Agent Vault
 
-The vault is also the answer to "Agent A knows something — how does Agent B find out?" If every agent reads the same vault and writes through the same ritual, **the vault IS the sync layer** — different models, different vendors, same memory, zero infrastructure. Four coordination rules make it safe (partition write-ownership by file; one agent owns the master action list; scope specialists narrowly; same quality contract for every writer). Plus: local `git init` (no remote) as the deterministic versioning layer under your prose version footers. → [`guides/multi-agent-vault.md`](guides/multi-agent-vault.md)
+The vault is also the answer to "Agent A knows something — how does Agent B find out?" ACI v3 separates permissions instead of letting every agent write: **read-only scouts** emit bounded immutable packets; a **local synthesizer** reads routed canon and stages proposals; rare **canonical writers** apply only human-approved diffs within non-overlapping file ownership and verify by read-back. Scheduled agents never write to canon or external systems. Local versioning remains the deterministic recovery layer. → [`guides/multi-agent-vault.md`](guides/multi-agent-vault.md)
 
 ### Fork & Onboard (Teams)
 
@@ -169,7 +199,7 @@ First run of the Vault Map audit on the mature source vault (28 files, ~200 cros
 
 ---
 
-## 16 Lessons Learned (40+ Sessions)
+## 18 Lessons Learned (40+ Sessions)
 
 1. **Documentation is load-bearing infrastructure** — not optional
 2. **If you explained it twice, write it down**
@@ -187,65 +217,59 @@ First run of the Vault Map audit on the mature source vault (28 files, ~200 cros
 14. **Files are the sync layer.** Agent portability and multi-agent memory don't require a service — any agent that reads your vault shares it. Curation (ritual + audit) is what makes shared memory *trustworthy*; accumulation alone just shares the errors around.
 15. **Version with git, narrate with footers.** Prose version footers are LLM-maintained and drift; a local git repo (no remote) under the vault gives deterministic diffs and time-travel for free. The hardening ladder applied to versioning itself.
 16. **Optimize for correctness, not tokens.** Commercial memory layers minimize token cost because they serve platforms' economics; a personal/team vault's real cost is a wrong fact in production. Spend freely on verification: second passes, read-backs, background audits, defect logging. The most expensive token is the one that was wrong.
+17. **Separate observation from authority.** Scouts may collect and summarize, but only a local, human-gated writer may change canon. Permission boundaries are more reliable than asking one powerful agent to remember when not to act.
+18. **Unavailable is a first-class result.** A visible `UNAVAILABLE` with a reason protects decisions better than a missing section, guessed value, or stale substitute.
 
 ---
 
 ## Repository Structure
 
-```
-├── README.md                        # This file
-├── COMPARISON.md                    # Honest scan of the field — where ACI wins, where it doesn't
-├── templates/                       # Ready-to-use template files
-│   ├── level-1-single-file.md       # Single-file SOT template
-│   ├── level-2-source-of-truth.md
-│   ├── level-2-people.md
-│   ├── level-2-projects.md
-│   ├── level-2-recipes.md
-│   ├── level-2-quality.md
-│   ├── level-3-operational-index.md
-│   ├── level-3-document-registry.md
-│   ├── level-3-action-tracker.md    # Canonical open-actions list
-│   ├── level-3-entity-template.md
-│   └── level-3-deep-memory.md
-├── guides/                          # Detailed how-to guides
-│   ├── getting-started.md           # Zero to working SOT in one session
-│   ├── level-2-setup.md             # When and how to upgrade to Level 2
-│   ├── level-3-migration.md         # When and how to upgrade to Level 3
-│   ├── deterministic-vs-probabilistic.md  # ★ v2 organizing principle: D / DP / P tiers + hardening ladder
-│   ├── output-contract.md           # Freeze your best session; verify every external write
-│   ├── tenth-man.md                 # Self-correction layer deep dive
-│   ├── kaizen.md                    # Continuous improvement engine
-│   ├── memory-tiers.md              # Active → Seeds → Deep memory
-│   ├── session-ritual.md            # Start/end session protocol
-│   ├── action-tracker.md            # The canonical open-actions list
-│   ├── signal-scan.md               # Proactive message surfacing at session start
-│   ├── vault-map.md                 # Purpose-built vault visualizer + structural audit
-│   ├── multi-agent-vault.md         # One memory, many agents — files as the sync layer
-│   ├── fork-and-onboard.md          # Scaling the vault to a team
-│   └── quality-ceiling.md           # Optimize for correctness, not tokens — defect log + verification spend
+```text
+├── README.md
+├── CHANGELOG.md                     # Release history and v3.0 upgrade notes
+├── COMPARISON.md                    # Field comparison
+├── templates/
+│   ├── control-panel-config.yaml    # Disabled-by-default orchestration policy
+│   ├── packet.schema.json           # Immutable packet JSON Schema
+│   ├── financial-health-packet.json # Synthetic financial packet fixture
+│   ├── level-1-single-file.md
+│   ├── level-2-*.md
+│   └── level-3-*.md
+├── guides/
+│   ├── control-panel.md             # v3 architecture and trust boundaries
+│   ├── control-panel-checklist.md   # Non-engineer setup and safety checklist
+│   ├── packet-contract.md           # Packet envelope, validation, correction
+│   ├── scheduled-agents.md          # Read-only scouts, retries, observability
+│   ├── financial-health.md          # Closed periods and explicit MTD state
+│   ├── getting-started.md
+│   ├── level-2-setup.md
+│   ├── level-3-migration.md
+│   ├── deterministic-vs-probabilistic.md
+│   ├── output-contract.md
+│   ├── multi-agent-vault.md
+│   └── …                            # Audits, memory, signals, and team scaling
 ├── tools/
-│   └── vault_map.py                 # Working visualizer/auditor (zero-dependency Python)
-├── examples/                        # Real-world examples by persona
-│   ├── manager.md                   # Manager with 5+ direct reports
-│   ├── consultant.md                # Multi-client engagement
-│   ├── founder.md                   # Product + sales + ops + fundraising
-│   └── program-manager.md           # Cross-functional initiatives
-└── LICENSE                          # Apache 2.0
+│   └── vault_map.py                 # Local visualizer/auditor
+├── examples/                        # Generic persona examples
+└── LICENSE
 ```
 
 > **⚠️ The status markers are load-bearing, not decoration.** `tools/vault_map.py` parses the emoji set 🔴 🟠 🟡 🟢 ⏸️ 🧊 for its heat audit and ISO `Last Updated: YYYY-MM-DD` dates for its staleness audit (default threshold: 14 days). Write "RED/GREEN" in prose, or freeform dates, and the structural audit goes blind to those files.
 
 ### Guide Map — read them in this order
 
-Fifteen guides is a lot. Enter based on where you are:
+Enter based on where you are:
 
 | You are... | Read |
-|-----------|------|
+|---|---|
 | Brand new | [`getting-started.md`](guides/getting-started.md), then copy the Level 1 template |
 | Outgrowing one file | [`level-2-setup.md`](guides/level-2-setup.md) |
-| Scaling to full architecture | [`level-3-migration.md`](guides/level-3-migration.md) · [`memory-tiers.md`](guides/memory-tiers.md) · [`action-tracker.md`](guides/action-tracker.md) |
+| Scaling to full file architecture | [`level-3-migration.md`](guides/level-3-migration.md) · [`memory-tiers.md`](guides/memory-tiers.md) · [`action-tracker.md`](guides/action-tracker.md) |
 | Installing the discipline | [`session-ritual.md`](guides/session-ritual.md) · [`tenth-man.md`](guides/tenth-man.md) · [`kaizen.md`](guides/kaizen.md) |
 | Hardening against drift | [`deterministic-vs-probabilistic.md`](guides/deterministic-vs-probabilistic.md) · [`output-contract.md`](guides/output-contract.md) · [`quality-ceiling.md`](guides/quality-ceiling.md) |
+| Adding proactive collection | [`control-panel.md`](guides/control-panel.md) · [`scheduled-agents.md`](guides/scheduled-agents.md) · [`packet-contract.md`](guides/packet-contract.md) |
+| Setting up without engineering language | [`control-panel-checklist.md`](guides/control-panel-checklist.md) |
+| Adding financial health | [`financial-health.md`](guides/financial-health.md) · [`financial-health-packet.json`](templates/financial-health-packet.json) |
 | Extending the system | [`signal-scan.md`](guides/signal-scan.md) · [`multi-agent-vault.md`](guides/multi-agent-vault.md) · [`fork-and-onboard.md`](guides/fork-and-onboard.md) · [`vault-map.md`](guides/vault-map.md) |
 
 ---
@@ -266,7 +290,7 @@ The framework is markdown files, so any AI that reads files can participate. But
 
 | Surface | Reads the vault | Writes it back | Ritual support |
 |---------|-----------------|----------------|----------------|
-| [Goose](https://github.com/block/goose) | ✅ | ✅ | Full |
+| Local coding or desktop agent with filesystem access | ✅ | ✅ | Full |
 | Claude Code / Claude Desktop (filesystem access) | ✅ | ✅ | Full |
 | Cursor · Windsurf · AI-enabled editors | ✅ | ✅ | Full |
 | Any MCP-compatible agent with filesystem access | ✅ | ✅ | Full |
@@ -287,6 +311,7 @@ On chat-only surfaces the system still works: the AI proposes the end-of-session
 4. At the end of every session, ask your assistant to update it *(on chat-only platforms, apply its proposed updates yourself)*
 5. When it gets unwieldy (~500+ lines), upgrade to Level 2
 6. As rules accumulate, tag each one **D / DP / P** — and let your weekly review ask which DP rules are ready to harden down the ladder
+7. Optional: when manual preparation is stable, use the disabled-by-default [`control-panel-config.yaml`](templates/control-panel-config.yaml) and follow the [Control Panel checklist](guides/control-panel-checklist.md) through shadow and canary stages
 
 ---
 
@@ -302,6 +327,8 @@ And as the system matures, the philosophy sharpens: **probabilistic AI interpret
 
 ## Contributing
 
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup, validation, privacy, and pull-request guidance.
+
 PRs welcome. If you've built a context system that works, share what you learned — especially examples of the hardening ladder in action (P → DP → D migrations from your own practice).
 
 ---
@@ -309,9 +336,3 @@ PRs welcome. If you've built a context system that works, share what you learned
 ## License
 
 Apache 2.0
-
----
-
-## Author
-
-**Aaron Blonquist** — built across 40+ production sessions managing complex global operations at scale.

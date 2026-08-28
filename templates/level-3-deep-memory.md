@@ -1,13 +1,13 @@
 # Level 3: Deep Memory (Cold Storage)
 
-<!-- 
+<!--
   PATTERN: Deep Memory is the archive layer — full detail behind compressed seeds.
   It is NEVER loaded at session start. The AI loads specific sections on-demand
   only when a compressed seed in active memory requires expansion.
-  
+
   Think of this as a database the AI queries, not a document it reads cover-to-cover.
   Organization by topic/entity with clear headers enables surgical retrieval.
-  
+
   CROSS-REFERENCES:
   - level-3-operational-index.md → routing rules specify when to load deep memory sections
   - level-3-document-registry.md → archived documents land here
@@ -52,8 +52,8 @@ Each deep memory entry follows this format:
 
 ### Vendor Selection — Why We Chose CloudCorp
 
-**Seed:** "Vendor selection: CloudCorp won over DataFlow (cost + integration). [→ DM: Vendor Selection]"  
-**Archived:** 2026-04-15  
+**Seed:** "Vendor selection: CloudCorp won over DataFlow (cost + integration). [→ DM: Vendor Selection]"
+**Archived:** 2026-04-15
 **Context:**
 
 In Q1 2026, we evaluated three vendors for the data pipeline rebuild:
@@ -61,22 +61,22 @@ In Q1 2026, we evaluated three vendors for the data pipeline rebuild:
 - **DataFlow** — $38K/yr, required custom connector ($15K one-time), 99.5% SLA. POC surfaced 3 compatibility issues.
 - **StreamLine** — $55K/yr, best features but overkill for our scale. No POC completed (declined after discovery).
 
-Decision made 2026-03-20 by Aaron + VP Eng. Key factor: total cost of ownership over 2 years favored CloudCorp by ~$30K when including integration costs. Contract signed 2026-04-01.
+Decision made 2026-03-20 by the platform lead and engineering sponsor. Key factor: total cost of ownership over 2 years favored CloudCorp by ~$30K when including integration costs. Contract signed 2026-04-01.
 
 ---
 
 ### Q4 2025 Reorg — Team Structure Changes
 
-**Seed:** "Q4 reorg: Eng split into Platform + Product. Aaron moved to Platform. [→ DM: Q4 Reorg]"  
-**Archived:** 2026-02-01  
+**Seed:** "Q4 reorg: Eng split into Platform + Product. Role moved to Platform. [→ DM: Q4 Reorg]"
+**Archived:** 2026-02-01
 **Context:**
 
 Effective 2025-11-01, Engineering was split into two orgs:
-- **Platform Engineering** (Aaron's new org) — Infrastructure, data, DevOps, SRE. Reports to CTO.
+- **Platform Engineering** (new home org) — Infrastructure, data, DevOps, SRE. Reports to CTO.
 - **Product Engineering** — Feature teams, frontend, mobile. Reports to VP Product.
 
 Key changes:
-- Aaron transitioned from hybrid role to pure Platform leadership
+- The role transitioned from hybrid scope to pure Platform leadership
 - Inherited 3 additional direct reports (SRE team)
 - Budget increased 40% to cover infrastructure investments
 - Dotted-line relationship maintained with Product Eng for shared services
@@ -87,8 +87,8 @@ Transition completed by 2025-12-15. First full quarter as Platform lead: Q1 2026
 
 ### Project Alpha — Completed Migration Retrospective
 
-**Seed:** "Project Alpha: Completed 2026-03-30. On-time, 5% under budget. [→ DM: Project Alpha Retro]"  
-**Archived:** 2026-04-10  
+**Seed:** "Project Alpha: Completed 2026-03-30. On-time, 5% under budget. [→ DM: Project Alpha Retro]"
+**Archived:** 2026-04-10
 **Context:**
 
 **Project Alpha** — Migration of legacy monolith to microservices architecture.

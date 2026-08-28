@@ -120,6 +120,22 @@ Three payoffs:
    edit (instant, permanent), DP changes are a spec edit (fast, needs a
    drift-watch), P changes are persona/prompt calibration (iterative).
 
+## Canonical invariant: deterministic mechanisms cannot self-modify
+
+A deterministic mechanism must not be editable by the agent executing, interpreting, validating, or being governed by it in the same operational workflow. Put this invariant once in your canonical quality contract; every agent, skill, and schedule points to that definition rather than paraphrasing it.
+
+Required controls:
+
+1. The executable and its tests are version-controlled authority.
+2. Operational agents have read/execute permission only; maintenance uses a separate identity or explicitly invoked workflow.
+3. Validate the approved digest/Git state before execution and fail closed on unexpected changes.
+4. Treat tests, schemas, baselines, seals, and acceptance criteria as part of the protected mechanism.
+5. Preserve runtime evidence immutably; corrections supersede rather than rewrite.
+6. A run that discovers a needed rule change finishes or stops under the current version, emits a proposed diff, and defers the change. It never changes the rule and re-grades itself.
+7. Deliberate evolution requires human approval, targeted/regression tests, and a versioned commit outside the governed run.
+
+This is stronger than a prompt saying “do not edit.” It separates authority so the system cannot silently move its own goalposts.
+
 ## Audit question for your weekly review
 
 > "Which DP rules failed or drifted this week — and is any of them ready to
